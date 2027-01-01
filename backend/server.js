@@ -8,7 +8,7 @@ app.use(express.json())
 
 app.use(cors())
 
-// endpoint for retrieving all students
+// endpoint for retrieving all students 
 
 app.get('/students',async(req,res)=>{
     const [data] = await pool.query("SELECT * FROM users")
@@ -28,10 +28,10 @@ app.get('/students/:id',async(req,res)=>{
 //endpoint for adding a new student
 
 app.post('/students', async (req, res) => {
-    const { name, email } = req.body
+    const {full_names, email,password } = req.body
     const [result] = await pool.query(
-        "INSERT INTO users (name, email) VALUES (?, ?)",
-        [name, email]
+        "INSERT INTO users (full_names, email, password) VALUES (?, ?, ?)",
+        [full_names, email, password]
     )
     res.status(201).json({ message: `student added successfully`, id: result.insertId })
 })
@@ -99,7 +99,12 @@ app.post('/courses', async (req, res) => {
     res.status(201).json({ message: "Course added" })
 })
 
+//
+
+
 app.listen(PORT,()=>{
-    console.log(`the server is running at http://localhost:5000`)
+    console.log(`the server is running at http://localhost:500`)
 })
+ 
+
 
